@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "aipluginfactory/last-reviewed",
+	"title": "Last reviewed",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Shows the last review date for this content.",
+	"textdomain": "evosolve-content-review",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"showReviewer": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,506 @@
+/* Evosolve Content Review: queue, record and activity-log screens.
+ * Every selector lives under the .aipluginfactory-cr page wrapper, next to
+ * the shared aipluginfactory-fiu vocabulary from factory.css. Status pills
+ * always pair an icon with words and never rely on colour alone. */
+
+.aipluginfactory-cr *,
+.aipluginfactory-cr *::before,
+.aipluginfactory-cr *::after {
+	box-sizing: border-box;
+}
+
+.aipluginfactory-cr {
+	min-width: 0;
+}
+
+.aipluginfactory-cr p,
+.aipluginfactory-cr li,
+.aipluginfactory-cr td,
+.aipluginfactory-cr th {
+	overflow-wrap: anywhere;
+}
+
+/* One-sentence intro that opens every tab. */
+.aipluginfactory-cr .aipluginfactory-cr-lead {
+	font-size: 15px;
+	max-width: 70ch;
+}
+
+/* Visible keyboard focus everywhere on the page. */
+.aipluginfactory-cr :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid #1e3fae;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Summary tiles: links that act as filters. */
+.aipluginfactory-cr .aipluginfactory-cr-tiles {
+	list-style: none;
+	margin: 16px 0 24px;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+	gap: 12px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	background: #fff;
+	border: 1px solid #d6dce5;
+	border-radius: 8px;
+	padding: 14px 16px;
+	text-decoration: none;
+	color: #182033;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-tile:hover {
+	border-color: #1e3fae;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-tile[aria-current="true"] {
+	border-color: #1e3fae;
+	box-shadow: inset 0 0 0 1px #1e3fae;
+	background: #f0f4ff;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-tile-count {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-tile-label {
+	font-size: 13px;
+	color: #333f52;
+}
+
+/* Status pills: icon plus words, high-contrast pairs. */
+.aipluginfactory-cr .aipluginfactory-cr-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 12px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: normal;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pill--overdue {
+	background: #fdecea;
+	color: #8f1d12;
+	border-color: #f0b8b1;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pill--due-soon {
+	background: #fff3d6;
+	color: #5f4200;
+	border-color: #e6cf96;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pill--scheduled {
+	background: #e9efff;
+	color: #1e3fae;
+	border-color: #bccbf3;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pill--none {
+	background: #eef1f6;
+	color: #333f52;
+	border-color: #ccd4e0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pill--ok {
+	background: #e7f4ec;
+	color: #14532d;
+	border-color: #a9d6bb;
+}
+
+/* Edited-since-review badge shares the amber warning pair. */
+.aipluginfactory-cr .aipluginfactory-cr-edited {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 12px;
+	border-radius: 999px;
+	border: 1px solid #e6cf96;
+	background: #fff3d6;
+	color: #5f4200;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: normal;
+}
+
+/* Queue table and row actions. */
+.aipluginfactory-cr .aipluginfactory-cr-table {
+	width: 100%;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-table td {
+	vertical-align: middle;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-title {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-rowform {
+	display: inline;
+	margin: 0;
+	padding: 0;
+}
+
+.aipluginfactory-cr .row-actions .button-link {
+	text-decoration: underline;
+}
+
+/* Filter, bulk and export forms. */
+.aipluginfactory-cr .aipluginfactory-cr-filters,
+.aipluginfactory-cr .aipluginfactory-cr-bulk {
+	margin-bottom: 16px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-export {
+	margin: 0 0 16px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+}
+
+/* Record and log forms. */
+.aipluginfactory-cr .aipluginfactory-cr-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+	max-width: 700px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-form label {
+	font-weight: 600;
+	margin-top: 12px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-form input,
+.aipluginfactory-cr .aipluginfactory-cr-form select,
+.aipluginfactory-cr .aipluginfactory-cr-form textarea {
+	max-width: 100%;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-form textarea {
+	width: 100%;
+	resize: vertical;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-radios {
+	border: 0;
+	margin: 12px 0 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-radios legend {
+	font-weight: 600;
+	padding: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-radios label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 400;
+	margin-top: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pagination {
+	margin: 16px 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	min-height: 40px;
+	padding: 4px 10px;
+}
+
+/* Small screens: single-column forms, roomy targets, card tables. */
+@media (max-width: 782px) {
+	.aipluginfactory-cr .aipluginfactory-cr-filters,
+	.aipluginfactory-cr .aipluginfactory-cr-bulk {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-filters label,
+	.aipluginfactory-cr .aipluginfactory-cr-bulk label {
+		width: 100%;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-filters input,
+	.aipluginfactory-cr .aipluginfactory-cr-filters select,
+	.aipluginfactory-cr .aipluginfactory-cr-bulk input:not([type="checkbox"]):not([type="radio"]),
+	.aipluginfactory-cr .aipluginfactory-cr-bulk select,
+	.aipluginfactory-cr .aipluginfactory-cr-form input:not([type="checkbox"]):not([type="radio"]),
+	.aipluginfactory-cr .aipluginfactory-cr-form select,
+	.aipluginfactory-cr .aipluginfactory-cr-form textarea {
+		width: 100%;
+	}
+
+	.aipluginfactory-cr .button,
+	.aipluginfactory-cr button:not(.button-link),
+	.aipluginfactory-cr input:not([type="checkbox"]):not([type="radio"]),
+	.aipluginfactory-cr select,
+	.aipluginfactory-cr textarea {
+		min-height: 44px;
+	}
+
+	.aipluginfactory-cr input[type="checkbox"],
+	.aipluginfactory-cr input[type="radio"] {
+		width: 24px;
+		height: 24px;
+		flex-shrink: 0;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-check,
+	.aipluginfactory-cr .aipluginfactory-cr-radios label {
+		min-height: 44px;
+	}
+
+	/* Stacked cards: hide the header, label each cell. */
+	.aipluginfactory-cr .aipluginfactory-cr-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-table,
+	.aipluginfactory-cr .aipluginfactory-cr-table tbody {
+		display: block;
+		width: 100%;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-table tr {
+		display: block;
+		background: #fff;
+		border: 1px solid #d6dce5;
+		border-radius: 8px;
+		margin-bottom: 12px;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-table td {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		text-align: right;
+		border-top: 1px solid #eef1f6;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-table td:first-child {
+		border-top: 0;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-table td::before {
+		content: attr(data-label);
+		font-weight: 600;
+		text-align: left;
+		color: #333f52;
+		flex-shrink: 0;
+		max-width: 45%;
+	}
+
+	.aipluginfactory-cr .aipluginfactory-cr-table .row-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		justify-content: flex-end;
+	}
+}
+
+/* Settings fieldsets and the setup wizard (SettingsScreen). */
+.aipluginfactory-cr .aipluginfactory-cr-fieldset {
+	background: #fff;
+	border: 1px solid #d6dce5;
+	border-radius: 8px;
+	padding: 16px;
+	margin: 0 0 16px;
+	min-width: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-fieldset legend {
+	font-weight: 700;
+	font-size: 14px;
+	padding: 0 6px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-fieldset > p:first-of-type {
+	margin-top: 8px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-fieldset label:not(.aipluginfactory-cr-check) {
+	display: block;
+	font-weight: 600;
+	margin-top: 12px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-typerow {
+	display: grid;
+	gap: 4px;
+	padding: 8px 0;
+	border-top: 1px solid #eef1f6;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-typerow:first-of-type {
+	border-top: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-weight: 400;
+	min-height: 44px;
+	padding: 8px 0;
+}
+
+.aipluginfactory-cr label.aipluginfactory-cr-interval {
+	font-weight: 400;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-interval span {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-statusbox {
+	margin-top: 16px;
+	border-top: 1px solid #eef1f6;
+	padding-top: 8px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-statusbox h3 {
+	margin-bottom: 8px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-status {
+	display: grid;
+	grid-template-columns: minmax(100px, auto) minmax(0, 1fr);
+	gap: 4px 16px;
+	margin: 0 0 12px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-status dt {
+	font-weight: 600;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-status dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-test {
+	margin-top: 16px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-test h2 {
+	margin-top: 0;
+}
+
+/* First-run banner and wizard steps. */
+.aipluginfactory-cr .aipluginfactory-cr-banner {
+	border-left: 4px solid #1e3fae;
+	background: #f0f4ff;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-banner h2 {
+	margin-top: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-banner-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-skip {
+	margin: 12px 0 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-steps {
+	list-style: none;
+	margin: 16px 0;
+	padding: 0;
+	display: grid;
+	gap: 16px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-steps > li {
+	min-width: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-steps .aipluginfactory-cr-fieldset {
+	margin-bottom: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-checklist {
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+	display: grid;
+	gap: 4px;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-checklist li {
+	min-width: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-checklist .aipluginfactory-cr-check {
+	border: 1px solid #eef1f6;
+	border-radius: 6px;
+	padding: 8px;
+	margin: 0;
+}
+
+.aipluginfactory-cr .aipluginfactory-cr-suggested {
+	color: #1e3fae;
+}
+
+/* Narrow phones: tiles collapse to one column, nothing scrolls sideways. */
+@media (max-width: 480px) {
+	.aipluginfactory-cr .aipluginfactory-cr-tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Respect reduced motion: no transitions or animation. */
+@media (prefers-reduced-motion: reduce) {
+	.aipluginfactory-cr *,
+	.aipluginfactory-cr *::before,
+	.aipluginfactory-cr *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
