@@ -4,7 +4,7 @@ Tags: content review, content audit, editorial workflow, stale content, review r
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +70,17 @@ Yes. The weekly digest is sent by WordPress cron, so the site must receive visit
 = How do I remove all data? =
 Deactivation keeps everything. Deleting the plugin (uninstall) drops both plugin tables, including any legacy table, and deletes all `aipluginfactory_cr_*` options and the digest schedule. Export anything you need first; deleting a post also removes its review record (the activity log rows are kept).
 
+== Screenshots ==
+
+1. The review queue: overdue, due soon, edited since review and unassigned items, with filters, owners and due dates.
+2. Recording a review: choose an outcome, add a note and optionally set the next review date.
+
 == Changelog ==
+
+= 2.0.1 =
+* Fixed: the "Last reviewed" block's editor script now declares its dependencies, so it no longer fails with "wp is not defined" in the block editor on WordPress 7.2.
+* Queue: the Type and Owner columns stay on one line on wide screens; Last reviewed wraps.
+* Dashboard widget: a manager who owns nothing no longer sees "nothing needs attention" while the site queue has overdue items.
 
 = 2.0.0 =
 * Renamed to Evosolve Content Review (slug `evosolve-content-review`). Deactivate the earlier private build "Content Review: Dates & Notes" first; its records and history are migrated automatically.
@@ -85,6 +95,9 @@ Deactivation keeps everything. Deleting the plugin (uninstall) drops both plugin
 * Plain-language status pills, empty states, accessible markup and mobile-friendly tables.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Fixes the Last reviewed block in the editor on WordPress 7.2, the dashboard widget for managers who own nothing, and queue column wrapping.
 
 = 2.0.0 =
 New name (evosolve-content-review): deactivate the older Content Review: Dates & Notes first. Records and history are migrated automatically. Adds schedules, owners, email digest, editor panel and public last-reviewed line.

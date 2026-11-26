@@ -42,7 +42,7 @@ final class Admin {
 		add_filter(
 			'aipluginfactory_factory_products_v1',
 			static function ( array $products ): array {
-				$version = defined( 'AIPLUGINFACTORY_CR_VERSION' ) ? \AIPLUGINFACTORY_CR_VERSION : '2.0.0';
+				$version = defined( 'AIPLUGINFACTORY_CR_VERSION' ) ? \AIPLUGINFACTORY_CR_VERSION : '2.0.1';
 				$products[ self::SLUG ] = array(
 					'name' => __( 'Evosolve Content Review', 'evosolve-content-review' ),
 					'menu' => __( 'Content Review', 'evosolve-content-review' ),

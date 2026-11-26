@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Evosolve Content Review
  * Description: Keep posts and pages worth trusting with review dates, a clear queue and a weekly digest.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: AI Plugin Factory
  * Author URI: https://aipluginfactory.com/
  * License: GPL-2.0-or-later
@@ -12,7 +12,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'AIPLUGINFACTORY_CR_VERSION', '2.0.0' );
+define( 'AIPLUGINFACTORY_CR_VERSION', '2.0.1' );
 define( 'AIPLUGINFACTORY_CR_FILE', __FILE__ );
 define( 'AIPLUGINFACTORY_CR_DIR', __DIR__ . '/' );
 

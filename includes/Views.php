@@ -468,8 +468,8 @@ final class Views {
 			echo '<th scope="col"><span class="screen-reader-text">' . esc_html__( 'Select items', 'evosolve-content-review' ) . '</span></th>';
 		}
 		echo '<th scope="col">' . esc_html__( 'Title', 'evosolve-content-review' ) . '</th>';
-		echo '<th scope="col">' . esc_html__( 'Type', 'evosolve-content-review' ) . '</th>';
-		echo '<th scope="col">' . esc_html__( 'Owner', 'evosolve-content-review' ) . '</th>';
+		echo '<th scope="col" class="aipluginfactory-cr-col-nowrap">' . esc_html__( 'Type', 'evosolve-content-review' ) . '</th>';
+		echo '<th scope="col" class="aipluginfactory-cr-col-nowrap">' . esc_html__( 'Owner', 'evosolve-content-review' ) . '</th>';
 		echo '<th scope="col">' . esc_html__( 'Due', 'evosolve-content-review' ) . '</th>';
 		echo '<th scope="col">' . esc_html__( 'Last reviewed', 'evosolve-content-review' ) . '</th>';
 		echo '<th scope="col">' . esc_html__( 'Edited', 'evosolve-content-review' ) . '</th>';
@@ -505,8 +505,8 @@ final class Views {
 				echo esc_html( $title );
 			}
 			echo '</td>';
-			echo '<td data-label="' . esc_attr__( 'Type', 'evosolve-content-review' ) . '">' . esc_html( $type_label ) . '</td>';
-			echo '<td data-label="' . esc_attr__( 'Owner', 'evosolve-content-review' ) . '">' . esc_html( $owner_name ) . '</td>';
+			echo '<td class="aipluginfactory-cr-col-nowrap" data-label="' . esc_attr__( 'Type', 'evosolve-content-review' ) . '">' . esc_html( $type_label ) . '</td>';
+			echo '<td class="aipluginfactory-cr-col-nowrap" data-label="' . esc_attr__( 'Owner', 'evosolve-content-review' ) . '">' . esc_html( $owner_name ) . '</td>';
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value already escaped in Views::pill().
 			echo '<td data-label="' . esc_attr__( 'Due', 'evosolve-content-review' ) . '">' . self::pill( $info ) . '</td>';
 			echo '<td data-label="' . esc_attr__( 'Last reviewed', 'evosolve-content-review' ) . '">' . esc_html( self::last_reviewed( $record ) ) . '</td>';

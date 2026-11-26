@@ -242,6 +242,14 @@
 	padding: 4px 10px;
 }
 
+/* Wide screens: keep Type and Owner on one line; Last reviewed wraps instead. */
+@media (min-width: 783px) {
+	.aipluginfactory-cr .aipluginfactory-cr-table th.aipluginfactory-cr-col-nowrap,
+	.aipluginfactory-cr .aipluginfactory-cr-table td.aipluginfactory-cr-col-nowrap {
+		white-space: nowrap;
+	}
+}
+
 /* Small screens: single-column forms, roomy targets, card tables. */
 @media (max-width: 782px) {
 	.aipluginfactory-cr .aipluginfactory-cr-filters,

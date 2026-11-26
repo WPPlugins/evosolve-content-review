@@ -1,4 +1,4 @@
-# Evosolve Content Review 2.0.0
+# Evosolve Content Review 2.0.1
 
 Every important page has an owner, a review schedule and a record that it was checked. Tracked pages and posts get automatic due dates, a review queue with one-click "Still accurate" and "Snooze 1 week" actions, a weekly email digest per owner, an editor sidebar panel, a posts-list column, a dashboard widget with an admin-bar overdue count, an activity log with CSV exports, and an optional public "Last reviewed" line with schema output. Reviews never modify content or modified dates.
 
@@ -18,7 +18,7 @@ Every important page has an owner, a review schedule and a record that it was ch
 
 ## Install from ZIP
 
-1. Back up your site, then upload `evosolve-content-review-2.0.0.zip` in **Plugins → Add Plugin → Upload Plugin** and activate it.
+1. Back up your site, then upload `evosolve-content-review-2.0.1.zip` in **Plugins → Add Plugin → Upload Plugin** and activate it.
 2. Complete the one-time setup, or configure **Settings** later.
 3. If the earlier private "Content Review: Dates & Notes" is active, deactivate it first; records migrate automatically.
 

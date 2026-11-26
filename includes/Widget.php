@@ -68,12 +68,46 @@ final class Widget {
 		}
 		$rows = self::rows_of( $result );
 		if ( $rows === array() ) {
-			echo '<p>' . esc_html__( 'Nothing needs attention right now.', 'evosolve-content-review' ) . '</p>';
+			self::render_empty( $counts );
 		} else {
 			self::render_items( $rows );
 		}
 		$url = Admin::queue_url( array( 'status' => 'attention' ) );
 		echo '<p><a href="' . esc_url( $url ) . '">' . esc_html__( 'See all', 'evosolve-content-review' ) . '</a></p>';
+	}
+
+	/**
+	 * Print the empty state when the viewer has no items of their own.
+	 *
+	 * Managers see team counts, so when others' items need attention the text says
+	 * so instead of claiming nothing needs attention anywhere.
+	 *
+	 * @param array $counts Counts from Queue::counts().
+	 * @return void
+	 */
+	private static function render_empty( array $counts ): void {
+		$overdue = isset( $counts['overdue'] ) ? (int) $counts['overdue'] : 0;
+		$due_soon = isset( $counts['due_soon'] ) ? (int) $counts['due_soon'] : 0;
+		$total = $overdue + $due_soon;
+		if ( $total <= 0 || ! current_user_can( 'edit_others_posts' ) ) {
+			echo '<p>' . esc_html__( 'Nothing needs attention right now.', 'evosolve-content-review' ) . '</p>';
+			return;
+		}
+		$text = sprintf(
+			/* translators: 1: overdue count text, 2: due-soon count text. */
+			__( 'Nothing assigned to you needs attention. In the site queue: %1$s, %2$s.', 'evosolve-content-review' ),
+			sprintf(
+				/* translators: %d: overdue count. */
+				_n( '%d overdue', '%d overdue', $overdue, 'evosolve-content-review' ),
+				$overdue
+			),
+			sprintf(
+				/* translators: %d: due-soon count. */
+				_n( '%d due soon', '%d due soon', $due_soon, 'evosolve-content-review' ),
+				$due_soon
+			)
+		);
+		echo '<p>' . esc_html( $text ) . '</p>';
 	}
 
 	/**
